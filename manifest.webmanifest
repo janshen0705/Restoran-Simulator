@@ -1,7 +1,7 @@
 {
   "name": "Restoran Simulator",
   "short_name": "Restoran",
-  "description": "Game simulator restoran 3D oleh PerintisGameStudio",
+  "description": "Game simulator restoran 3D oleh Perintis Game Studio",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",

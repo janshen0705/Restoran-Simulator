@@ -1,4 +1,4 @@
-# 🍽️ Restoran Simulator — PerintisGameStudio
+# 🍽️ Restoran Simulator — Perintis Game Studio
 
 Game simulator restoran 3D. Bisa dimainkan di Android, PC, dan laptop langsung dari browser.
 

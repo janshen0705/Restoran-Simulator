@@ -2,7 +2,7 @@
   "name": "restoran-simulator",
   "version": "1.0.0",
   "private": true,
-  "description": "Restoran Simulator - PerintisGameStudio",
+  "description": "Restoran Simulator - Perintis Game Studio",
   "dependencies": {
     "@capacitor/android": "^6.1.2",
     "@capacitor/app": "^6.0.1",
