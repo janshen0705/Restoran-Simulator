@@ -2,9 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Restoran Simulator - PerintisGameStudio</title>
+<title>Restoran Simulator - Perintis Game Studio</title>
 <meta name="claude:search" content="Game simulator restoran 3D di browser. Pemain melayani pelanggan: ambil pesanan, lalu pelayan mengantar makanan dan pelanggan membayar di kasir, serta membeli meja dan upgrade. Ada musik latar yang bisa dimatikan. Pemain berjalan bebas, bisa keluar ke trotoar dan jalan raya yang dilalui mobil, di bawah langit cerah dengan awan. Ada pintu masuk dan keluar, toko minuman, roti, bahan dapur, dan bunga di sepanjang trotoar, menu makanan dengan stok bahan yang bisa habis, gudang penyimpanan, upgrade sampai lantai 2, menu utama, loncat, tujuh bangunan yang bisa dimasuki, warga dan hewan di kota, serta quest, jam operasional dengan siang dan malam, tidur di rumah, simpan game, toilet, dan ruangan private di lantai 2, kontrol sentuh untuk Android, efek suara, pilihan kualitas grafis, tombol lari, event harian (hari ramai dan hujan), pelayan lantai 2, bayangan, petir saat hujan, mode dekor untuk menata restoran sendiri, pelayan dan kasir tambahan, pelanggan yang marah kalau lama menunggu dan bersorak setelah puas membayar, serta pilihan pandangan orang pertama (FPP) atau orang ketiga, dialog dengan warga yang bersuara seperti ngobrol (traktir, ajak makan, hadiah persahabatan), tata letak restoran yang simetris, pencuri yang mencuri uang di kasir dan bisa dipukul (klik kiri mouse atau 👊), kerusuhan di toko yang bisa diusir dengan pukulan, gunung salju, air terjun, danau, hutan, ladang dan kincir angin di sekeliling kota, tombol keluar, bencana alam (banjir, gempa bumi, kebakaran dengan mobil dan petugas pemadam), kerusuhan yang menyerbu restoran hingga pelanggan kabur, berganti pakaian di toko baju, memancing di danau lalu menjual barang langka ke pengepul ikan, dan multiplayer online sampai 4 pemain dengan kode room, serta empat musim (kemarau, gugur, salju, hujan). Ada 60 quest utama dan 30 quest sampingan. Event Natal otomatis mulai di hari ke-3 dengan 20 quest: Santa Claus dan rusanya mendarat dan butuh bantuan lalu terbang menjatuhkan kado, semua NPC berpakaian Natal, dan terdengar musik Natal. Tampilan low-poly dengan kamera dari atas yang bisa di-zoom; mirip game manajemen restoran seperti Diner Dash.">
-<meta name="author" content="PerintisGameStudio">
+<meta name="author" content="Perintis Game Studio">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2b1d14">
 <meta name="mobile-web-app-capable" content="yes">
@@ -138,13 +138,13 @@ body.building #joy,body.building #jmp,body.building #tbr,body.building #ebtn,bod
 #over h1{margin:0;font-size:32px}
 #over button{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:12px;padding:8px 20px;background:var(--accent);color:#fff;cursor:pointer}
 
-/* ===== INTRO + WATERMARK: PerintisGameStudio ===== */
+/* ===== INTRO + WATERMARK: Perintis Game Studio ===== */
 #intro{position:fixed;inset:0;z-index:50;background:#140c06;color:#ffe9c9;overflow:hidden;font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;cursor:pointer;transition:opacity .7s}
 #intro.out{opacity:0;pointer-events:none}
 #intro .sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .9s;padding:20px}
 #intro .sc.on{opacity:1;visibility:visible}
 /* adegan 1: logo studio */
-#intro .lg{width:min(120px,26vw);height:min(120px,26vw);margin-bottom:14px;filter:drop-shadow(0 0 18px rgba(255,146,43,.55));transform:scale(.6) rotate(-12deg);opacity:0}
+#intro .lg{width:min(150px,32vw);height:min(150px,32vw);margin-bottom:14px;filter:drop-shadow(0 0 18px rgba(255,146,43,.55));transform:scale(.6) rotate(-12deg);opacity:0}
 #intro .sc.on .lg{animation:lgin 1.4s cubic-bezier(.2,1.3,.4,1) forwards}
 @keyframes lgin{to{transform:none;opacity:1}}
 #intro .stn{font-size:clamp(26px,6.4vw,54px);font-weight:800;letter-spacing:.06em;margin:0;background:linear-gradient(90deg,#ffd8a8,#ff922b,#ffd8a8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.6s linear infinite}
@@ -184,18 +184,26 @@ body.building #joy,body.building #jmp,body.building #tbr,body.building #ebtn,bod
 </head>
 <body>
 
-<div id="intro" role="presentation" aria-label="Intro PerintisGameStudio">
+<div id="intro" role="presentation" aria-label="Intro Perintis Game Studio">
   <button class="skip" id="introSkip" type="button">Lewati ⏭</button>
   <!-- Adegan 1: logo studio -->
   <div class="sc" id="is1">
     <svg class="lg" viewBox="0 0 100 100" aria-hidden="true">
-      <defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd8a8"/><stop offset="1" stop-color="#e8590c"/></linearGradient></defs>
-      <circle cx="50" cy="50" r="46" fill="#2b1d14" stroke="url(#lgg)" stroke-width="5"/>
-      <path d="M50 14 L66 62 L50 53 L34 62 Z" fill="url(#lgg)"/>
-      <path d="M30 70 H70 V78 H30 Z" fill="url(#lgg)"/>
-      <circle cx="50" cy="38" r="5" fill="#2b1d14"/>
+      <defs>
+    <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd8a8"/><stop offset="1" stop-color="#e8590c"/></linearGradient>
+    <linearGradient id="lgl" gradientUnits="userSpaceOnUse" x1="0" y1="33" x2="0" y2="60"><stop offset="0" stop-color="#fff4e0"/><stop offset="1" stop-color="#ff922b"/></linearGradient>
+    <clipPath id="lgc"><circle cx="50" cy="50" r="41"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="#2b1d14" stroke="url(#lgg)" stroke-width="5"/>
+  <g clip-path="url(#lgc)">
+    <circle cx="50" cy="50" r="30" fill="#ff922b" opacity=".14"/>
+    <g fill="#ffd8a8" opacity=".85"><rect x="22" y="22" width="2.4" height="2.4"/><rect x="74" y="20" width="3" height="3"/><rect x="16" y="28" width="2" height="2"/></g>
+    <g fill="url(#lgl)"><rect x="16.85" y="33.00" width="3.75" height="3.75"/><rect x="20.75" y="33.00" width="3.75" height="3.75"/><rect x="24.65" y="33.00" width="3.75" height="3.75"/><rect x="28.55" y="33.00" width="3.75" height="3.75"/><rect x="16.85" y="36.90" width="3.75" height="3.75"/><rect x="32.45" y="36.90" width="3.75" height="3.75"/><rect x="16.85" y="40.80" width="3.75" height="3.75"/><rect x="32.45" y="40.80" width="3.75" height="3.75"/><rect x="16.85" y="44.70" width="3.75" height="3.75"/><rect x="20.75" y="44.70" width="3.75" height="3.75"/><rect x="24.65" y="44.70" width="3.75" height="3.75"/><rect x="28.55" y="44.70" width="3.75" height="3.75"/><rect x="16.85" y="48.60" width="3.75" height="3.75"/><rect x="16.85" y="52.50" width="3.75" height="3.75"/><rect x="16.85" y="56.40" width="3.75" height="3.75"/><rect x="44.15" y="33.00" width="3.75" height="3.75"/><rect x="48.05" y="33.00" width="3.75" height="3.75"/><rect x="51.95" y="33.00" width="3.75" height="3.75"/><rect x="55.85" y="33.00" width="3.75" height="3.75"/><rect x="40.25" y="36.90" width="3.75" height="3.75"/><rect x="40.25" y="40.80" width="3.75" height="3.75"/><rect x="40.25" y="44.70" width="3.75" height="3.75"/><rect x="51.95" y="44.70" width="3.75" height="3.75"/><rect x="55.85" y="44.70" width="3.75" height="3.75"/><rect x="40.25" y="48.60" width="3.75" height="3.75"/><rect x="55.85" y="48.60" width="3.75" height="3.75"/><rect x="40.25" y="52.50" width="3.75" height="3.75"/><rect x="55.85" y="52.50" width="3.75" height="3.75"/><rect x="44.15" y="56.40" width="3.75" height="3.75"/><rect x="48.05" y="56.40" width="3.75" height="3.75"/><rect x="51.95" y="56.40" width="3.75" height="3.75"/><rect x="55.85" y="56.40" width="3.75" height="3.75"/><rect x="67.55" y="33.00" width="3.75" height="3.75"/><rect x="71.45" y="33.00" width="3.75" height="3.75"/><rect x="75.35" y="33.00" width="3.75" height="3.75"/><rect x="79.25" y="33.00" width="3.75" height="3.75"/><rect x="63.65" y="36.90" width="3.75" height="3.75"/><rect x="63.65" y="40.80" width="3.75" height="3.75"/><rect x="67.55" y="44.70" width="3.75" height="3.75"/><rect x="71.45" y="44.70" width="3.75" height="3.75"/><rect x="75.35" y="44.70" width="3.75" height="3.75"/><rect x="79.25" y="48.60" width="3.75" height="3.75"/><rect x="79.25" y="52.50" width="3.75" height="3.75"/><rect x="63.65" y="56.40" width="3.75" height="3.75"/><rect x="67.55" y="56.40" width="3.75" height="3.75"/><rect x="71.45" y="56.40" width="3.75" height="3.75"/><rect x="75.35" y="56.40" width="3.75" height="3.75"/></g>
+    <g fill="url(#lgg)"><rect x="30" y="70" width="6" height="3"/><rect x="38" y="70" width="6" height="3"/><rect x="46" y="70" width="6" height="3"/><rect x="54" y="70" width="6" height="3"/><rect x="62" y="70" width="6" height="3"/></g>
+    <g fill="#fcc419"><rect x="47" y="21" width="6" height="2"/><rect x="48.5" y="19" width="3" height="6"/></g>
+  </g>
     </svg>
-    <h2 class="stn">PerintisGameStudio</h2>
+    <h2 class="stn">Perintis Game Studio</h2>
   </div>
   <!-- Adegan 2: judul game -->
   <div class="sc" id="is2">
@@ -228,13 +236,13 @@ body.building #joy,body.building #jmp,body.building #tbr,body.building #ebtn,bod
       <span class="ic">🍽️</span>
       <h1 id="introTitle" aria-label="Restoran Simulator"></h1>
       <p>Kelola restoran, jelajahi kota, selesaikan quest</p>
-      <div class="by">— PerintisGameStudio —</div>
+      <div class="by">— Perintis Game Studio —</div>
     </div>
   </div>
   <div class="tap" id="introTap">Ketuk layar untuk melanjutkan</div>
   <div class="bar" id="introBar"></div>
 </div>
-<div id="wm" aria-hidden="true">PerintisGameStudio</div>
+<div id="wm" aria-hidden="true">Perintis Game Studio</div>
 <canvas id="c"></canvas>
 <div id="hud">
   <div class="box" id="money"></div>
@@ -263,7 +271,7 @@ body.building #joy,body.building #jmp,body.building #tbr,body.building #ebtn,bod
   <button id="mn">📋 Menu</button>
 </div>
 <div id="help"><span>WASD jalan, Spasi loncat, E ambil pesanan/interaksi, V FPP/TPP, M menu makanan. Zoom kamera: roda mouse (PC) atau cubit 2 jari (HP). Di FPP klik layar untuk mengunci kursor.</span></div>
-<div id="start"><div class="mbox" style="text-align:center"><h1 style="margin:0">🍽️ Restoran Simulator</h1><p>Kelola restoran, jelajahi kota, dan selesaikan quest.</p><p style="margin:-6px 0 10px;font-size:13px;font-weight:800;opacity:.75;letter-spacing:.04em">oleh PerintisGameStudio</p><div id="iosHint" style="display:none;font-size:13px;margin:0 0 8px;padding:6px 10px;border-radius:10px;background:var(--bar)">📲 iPhone/iPad: ketuk <b>Bagikan</b> (kotak dengan panah) lalu <b>Tambah ke Layar Utama</b> agar tampil layar penuh seperti aplikasi.</div><button class="btn" id="go">▶ Mulai Main</button><button class="btn" id="tutb">📖 Tutorial</button><button class="btn" id="how">❓ Cara Bermain</button><button class="btn" id="sv">💾 Simpan</button><button class="btn" id="ld">📂 Muat</button><button class="btn" id="qb"></button><button class="btn" id="sb"></button><button class="btn" id="mpb">🌐 Multiplayer</button><button class="btn" id="qt">🚪 Keluar</button><div id="howt" style="display:none;text-align:left;font-size:14px;margin-top:10px">HP: joystick kiri untuk jalan, tombol E interaksi, Loncat, ☰ untuk menu<br>Zoom kamera: roda mouse (PC) atau cubit dengan 2 jari (HP); sudut kamera dikunci<br>WASD / panah: jalan<br>Spasi: loncat, Shift: lari<br>E: ambil pesanan, bicara dengan warga (pilih menu percakapan, Esc untuk menutup), elus hewan, ambil stok di gudang<br>V: ganti FPP / TPP (di FPP klik layar untuk mengunci kursor)<br>M: menu makanan<br>B: mode dekor (pasang dan atur barang, semua Rp10.000)<br>Klik kiri mouse (PC) atau 👊 (HP): pukul pencuri di kasir dan perusuh yang mengamuk di toko (kerusuhan muncul acak saat buka, usir sebelum toko rusak)<br>Bencana (datang otomatis 1 kali tiap 1 jam bermain, jenis dan waktunya acak): banjir, gempa bumi, kebakaran (mobil pemadam langsung datang, E dekat api untuk ikut memadamkan), dan kerusuhan yang masuk ke restoran sehingga pelanggan kabur. Tombol K memicu bencana acak untuk uji coba<br>Pakaian: masuk Toko Baju (deretan bangunan paling kanan seberang jalan), tekan E untuk membeli dan mengganti baju, celana, topi, dan aksesori; tombol 👕 Pakaian membuka koleksi kapan saja<br>Memancing: dekati danau atau dermaga di belakang restoran lalu tekan E untuk melempar kail, tekan E lagi secepatnya saat muncul tanda GIGIT. Di multiplayer tamu juga bisa memancing; hasil jualnya masuk ke kas warung bersama. Barang langka (kerang mutiara, peti harta karun, arwana emas) bisa dijual ke kios Pengepul Ikan dekat danau (E), cek hasilnya di tombol 🎒 Tas<br>Jelajahi taman di belakang restoran: danau, dermaga, kincir angin, ladang, dan hewan ternak<br>Quest: 60 quest utama (bar atas) dan 30 quest sampingan (bar biru) berjalan bersamaan, selesaikan untuk hadiah uang<br>Event Natal (otomatis mulai di hari ke-3): 20 quest natal (bar hijau) dengan salju; Santa dan rusanya mendarat di kemah kiri belakang warung dan butuh bantuanmu (tekan E), lalu terbang lagi dan menjatuhkan kado, semua NPC berpakaian Natal, dan musik Natal diputar<br>Musim berganti tiap 4 hari: Kemarau, Gugur, Salju, Hujan (lihat bar atas). Tiap musim mengubah pemandangan, cuaca, jumlah pelanggan, dan jenis bencana<br>Buka 08:00-20:00; setelah tutup tekan Pulang lalu E di kasur untuk tidur. Ambil pesanan, tunggu pelayan, pelanggan bayar di kasir. Beli bahan di toko, simpan di gudang, buka Lantai 2, dan ikuti quest.</div></div></div>
+<div id="start"><div class="mbox" style="text-align:center"><h1 style="margin:0">🍽️ Restoran Simulator</h1><p>Kelola restoran, jelajahi kota, dan selesaikan quest.</p><p style="margin:-6px 0 10px;font-size:13px;font-weight:800;opacity:.75;letter-spacing:.04em">oleh Perintis Game Studio</p><div id="iosHint" style="display:none;font-size:13px;margin:0 0 8px;padding:6px 10px;border-radius:10px;background:var(--bar)">📲 iPhone/iPad: ketuk <b>Bagikan</b> (kotak dengan panah) lalu <b>Tambah ke Layar Utama</b> agar tampil layar penuh seperti aplikasi.</div><button class="btn" id="go">▶ Mulai Main</button><button class="btn" id="tutb">📖 Tutorial</button><button class="btn" id="how">❓ Cara Bermain</button><button class="btn" id="sv">💾 Simpan</button><button class="btn" id="ld">📂 Muat</button><button class="btn" id="qb"></button><button class="btn" id="sb"></button><button class="btn" id="mpb">🌐 Multiplayer</button><button class="btn" id="qt">🚪 Keluar</button><div id="howt" style="display:none;text-align:left;font-size:14px;margin-top:10px">HP: joystick kiri untuk jalan, tombol E interaksi, Loncat, ☰ untuk menu<br>Zoom kamera: roda mouse (PC) atau cubit dengan 2 jari (HP); sudut kamera dikunci<br>WASD / panah: jalan<br>Spasi: loncat, Shift: lari<br>E: ambil pesanan, bicara dengan warga (pilih menu percakapan, Esc untuk menutup), elus hewan, ambil stok di gudang<br>V: ganti FPP / TPP (di FPP klik layar untuk mengunci kursor)<br>M: menu makanan<br>B: mode dekor (pasang dan atur barang, semua Rp10.000)<br>Klik kiri mouse (PC) atau 👊 (HP): pukul pencuri di kasir dan perusuh yang mengamuk di toko (kerusuhan muncul acak saat buka, usir sebelum toko rusak)<br>Bencana (datang otomatis 1 kali tiap 1 jam bermain, jenis dan waktunya acak): banjir, gempa bumi, kebakaran (mobil pemadam langsung datang, E dekat api untuk ikut memadamkan), dan kerusuhan yang masuk ke restoran sehingga pelanggan kabur. Tombol K memicu bencana acak untuk uji coba<br>Pakaian: masuk Toko Baju (deretan bangunan paling kanan seberang jalan), tekan E untuk membeli dan mengganti baju, celana, topi, dan aksesori; tombol 👕 Pakaian membuka koleksi kapan saja<br>Memancing: dekati danau atau dermaga di belakang restoran lalu tekan E untuk melempar kail, tekan E lagi secepatnya saat muncul tanda GIGIT. Di multiplayer tamu juga bisa memancing; hasil jualnya masuk ke kas warung bersama. Barang langka (kerang mutiara, peti harta karun, arwana emas) bisa dijual ke kios Pengepul Ikan dekat danau (E), cek hasilnya di tombol 🎒 Tas<br>Jelajahi taman di belakang restoran: danau, dermaga, kincir angin, ladang, dan hewan ternak<br>Quest: 60 quest utama (bar atas) dan 30 quest sampingan (bar biru) berjalan bersamaan, selesaikan untuk hadiah uang<br>Event Natal (otomatis mulai di hari ke-3): 20 quest natal (bar hijau) dengan salju; Santa dan rusanya mendarat di kemah kiri belakang warung dan butuh bantuanmu (tekan E), lalu terbang lagi dan menjatuhkan kado, semua NPC berpakaian Natal, dan musik Natal diputar<br>Musim berganti tiap 4 hari: Kemarau, Gugur, Salju, Hujan (lihat bar atas). Tiap musim mengubah pemandangan, cuaca, jumlah pelanggan, dan jenis bencana<br>Buka 08:00-20:00; setelah tutup tekan Pulang lalu E di kasur untuk tidur. Ambil pesanan, tunggu pelayan, pelanggan bayar di kasir. Beli bahan di toko, simpan di gudang, buka Lantai 2, dan ikuti quest.</div></div></div>
 <div id="fade"></div>
 <div id="bd"></div>
 <button id="more" aria-label="Menu">☰</button>
@@ -2733,7 +2741,7 @@ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
 </script>
 
 <script>
-/* Intro + jingle PerintisGameStudio */
+/* Intro + jingle Perintis Game Studio */
 (function(){
   var intro=document.getElementById('intro'); if(!intro)return;
   var s1=document.getElementById('is1'), s2=document.getElementById('is2');
