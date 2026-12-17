@@ -35,8 +35,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #help{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13px;pointer-events:none}
 #help span{background:var(--panel);padding:4px 10px;border-radius:10px;display:inline-block}
 #toast{position:fixed;left:50%;bottom:calc(52px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--accent);color:#fff;font-weight:700;padding:6px 14px;border-radius:12px;display:none;pointer-events:none;max-width:90vw;text-align:center}
-#joy{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);display:none;touch-action:none}
-#joy i{position:absolute;left:28px;top:28px;width:36px;height:36px;border-radius:50%;background:var(--panel);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+:root{--js:clamp(104px,30vmin,150px)}
+#joy{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:var(--js);height:var(--js);border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);display:none;touch-action:none}
+#joy::before{content:'';position:absolute;inset:-16px}
+#joy i{position:absolute;left:50%;top:50%;width:40%;height:40%;margin:-20% 0 0 -20%;border-radius:50%;background:var(--panel);box-shadow:0 2px 0 rgba(0,0,0,.3)}
 @media (pointer:coarse){#joy{display:block}}
 .emo{position:fixed;left:0;top:0;transform:translate(-50%,-100%);font-size:26px;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.4);animation:pop .45s ease-in-out infinite alternate}
 @keyframes pop{to{margin-top:-8px}}
@@ -73,6 +75,18 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #wrt .btn{font-size:14px;padding:6px 10px;margin:2px}#wrt .btn.on{outline:3px solid var(--ink)}
 .btn.wb{font-size:14px;padding:4px 10px;margin:0}.wsw{display:inline-block;width:26px;height:26px;border-radius:8px;border:2px solid rgba(0,0,0,.25);text-align:center;line-height:22px;font-size:16px}
 @media (pointer:coarse){.btn.wb{font-size:15px;padding:10px 12px;min-height:44px}#wrt .btn{min-height:44px}#wrx{min-height:44px;font-size:16px}}
+#wrd .mbox{width:min(340px,90vw);max-height:84vh;padding:10px 12px;font-size:13px}
+#wrd h2{font-size:16px;margin:0 0 4px}
+#wrp{width:66px;height:94px}
+#wrl{max-height:34vh;overflow-y:auto}
+#wrl .mrow{padding:4px 0;grid-template-columns:28px 1fr auto}
+#wrn{font-size:11px!important;margin:4px 0!important}
+#wrx{padding:4px 14px}
+#wrd .btn.wb{font-size:12px;padding:3px 8px;min-height:0}
+#wrd #wrt .btn{font-size:12px;padding:4px 8px;min-height:0}
+#wrd .wsw{width:22px;height:22px;line-height:18px;font-size:14px}
+@media (pointer:coarse){#wrd .btn.wb{padding:6px 9px;min-height:34px}#wrd #wrt .btn{min-height:34px}#wrx{min-height:34px;font-size:14px}}
+@media (orientation:landscape) and (max-height:520px){#wrd .mbox{width:min(520px,94vw);max-height:94vh;display:grid;grid-template-columns:80px 1fr;grid-template-areas:"h h" "p t" "p l" "n n" "x x";gap:2px 10px;align-items:start}#wrd h2{grid-area:h}#wrp{grid-area:p}#wrt{grid-area:t}#wrl{grid-area:l;max-height:46vh}#wrn{grid-area:n}#wrx{grid-area:x;justify-self:center}}
 @media (prefers-reduced-motion:reduce){.emo,.lo{animation:none}}
 .btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:8px 18px;margin:4px;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 #start{position:fixed;inset:0;background:rgba(20,12,6,.5);display:flex;align-items:center;justify-content:center;z-index:9}
@@ -118,7 +132,7 @@ body.guest #u1,body.guest #u2,body.guest #u3,body.guest #bm,body.guest #staf,bod
 #dlg .ac{display:flex;flex-wrap:wrap;gap:6px}
 #dlg .ac button{font:inherit;font-weight:700;font-size:13px;border:0;border-radius:12px;padding:8px 10px;min-height:40px;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 #dlg .ac button:disabled{opacity:.45;cursor:not-allowed}
-@media (pointer:coarse){#dlg{left:calc(116px + env(safe-area-inset-left,0px));right:calc(196px + env(safe-area-inset-right,0px));width:auto;transform:none;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:8px 10px}#dlg .tx{font-size:13px;min-height:2.2em;margin-bottom:6px}#dlg .ac button{padding:6px 8px;min-height:36px;font-size:12px}}
+@media (pointer:coarse){#dlg{left:calc(var(--js) + 28px + env(safe-area-inset-left,0px));right:calc(196px + env(safe-area-inset-right,0px));width:auto;transform:none;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:8px 10px}#dlg .tx{font-size:13px;min-height:2.2em;margin-bottom:6px}#dlg .ac button{padding:6px 8px;min-height:36px;font-size:12px}}
 body.building #joy,body.building #jmp,body.building #tbr,body.building #ebtn,body.building #xh{display:none!important}
 #over{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#fff;text-align:center}
 #over h1{margin:0;font-size:32px}
@@ -724,7 +738,7 @@ const TUT=()=>{const T=matchMedia('(pointer:coarse)').matches;return[
  {e:'🍂',t:'Empat musim',b:['Cuaca berganti tiap <b>4 hari</b>: ☀️ <b>Kemarau</b>, 🍂 <b>Gugur</b>, ❄️ <b>Salju</b>, lalu 🌧️ <b>Hujan</b>. Musim sekarang tampil di bar atas layar.','Tiap musim punya efek: kemarau pelanggan ramai dan gado-gado laris; salju sepi tapi bayar +12% dan jalan di luar lambat; hujan sering turun dan Soto Ayam jadi favorit. Jenis bencana juga mengikuti musim.','Ada juga <b>Event Natal</b> yang otomatis mulai di <b>hari ke-3</b>: 20 quest natal (bar hijau) dengan salju. <b>Santa Claus</b> dan rusanya akan mendarat di kemah kiri belakang warung dan butuh bantuanmu (dekati lalu tekan E), kemudian terbang lagi dan menjatuhkan kado. Semua NPC berpakaian Natal dan musik Natal diputar.']},
  {e:'🛒',t:'Toko, gudang, dan upgrade',b:['Beli bahan di <b>toko</b> di kiri dan kanan restoran, lalu simpan di <b>gudang</b> (tekan E).','Gunakan uang untuk membeli meja, upgrade, dan membuka <b>Lantai 2</b>. Ikuti juga <b>quest</b> di bagian atas layar dan ajak warga bicara dengan E.']},
  {e:'👕',t:'Toko baju dan ganti pakaian',b:['Masuk ke <b>Toko Baju</b> di deretan bangunan paling kanan seberang jalan, lalu tekan E untuk belanja baju, celana, topi, dan aksesori.','Untuk <b>ganti pakaian</b>, pulang ke <b>Rumahku</b> dan tekan E di dekat <b>lemari</b>. Di multiplayer, koleksi dibeli pemilik warung dan semua pemain boleh memakainya.']},
- {e:'🛠️',t:'Mode dekor',b:['Tekan '+(T?'tombol <b>🛠️ Dekor</b>':'<b>B</b> atau tombol <b>🛠️ Dekor</b>')+' untuk masuk mode dekor: pilih barang lalu '+(T?'ketuk':'klik')+' lantai untuk memasang dan mengatur posisinya.','Setiap barang dekor harganya Rp10.000.']},
+ {e:'🛠️',t:'Mode dekor',b:['Tekan '+(T?'tombol <b>🛠️ Dekor</b>':'<b>B</b> atau tombol <b>🛠️ Dekor</b>')+' untuk masuk mode dekor: pilih barang lalu '+(T?'ketuk':'klik')+' lantai untuk memasang dan mengatur posisinya.','Harga tiap barang dekor berbeda (tertera di tombolnya) dan bisa dijual kembali.']},
  {e:'🦹',t:'Pencuri dan kerusuhan',b:['Kalau ada <b>pencuri di kasir</b> atau perusuh yang mengamuk di toko, dekati lalu tekan '+(T?'tombol <b>👊</b>':'<b>klik kiri</b> mouse atau tombol <b>👊</b>')+' untuk memukul.','Usir mereka sebelum tokonya rusak atau uang dicuri.']},
  {e:'🌪️',t:'Bencana alam',b:['Satu bencana datang otomatis <b>tiap 1 jam bermain</b> pada waktu acak: banjir, gempa bumi, kebakaran, atau kerusuhan.','Saat kebakaran, mobil pemadam datang. Dekati api lalu tekan E untuk ikut memadamkan.']},
  {e:'🎣',t:'Memancing dan menjual',b:['Pergi ke <b>danau atau dermaga</b> di belakang restoran. Tekan E untuk melempar kail, lalu tekan E lagi <b>secepatnya</b> saat muncul tanda <b>❗ GIGIT</b>.','Barang langka (kerang mutiara, peti harta karun, arwana emas) dijual ke kios <b>Pengepul Ikan</b> dekat danau dengan menekan E. Isi tas dilihat di tombol <b>🎒 Tas</b>.']},
@@ -806,8 +820,8 @@ function saveGame(silent){if(isGuest){if(!silent)toast('Hanya pemilik warung yan
 function applySave(){try{const s=JSON.parse(localStorage.getItem(SAVEK)||'null');if(!s)return false;money=s.money;rep=s.rep;served=s.served;cookLv=s.cookLv;priceLv=s.priceLv;floor2=s.floor2;tables.forEach(t=>{if(t.up){t.owned=floor2;setOwned(t)}});clearItems();if(s.items)s.items.forEach(a=>placeRaw(a[0],a[1],a[2]));else defaultLayout();Object.assign(stock,s.stock);Object.assign(store,s.store);qi=s.qi;sqi=Math.max(0,Math.min(SQ.length,s.sqi|0));Object.assign(flags,s.flags);Object.assign(visited,s.visited);s.talked.forEach(n=>talked.add(n));if(s.friend)Object.assign(friend,s.friend);if(s.gifted)s.gifted.forEach(g=>gifted.add(g));pets=s.pets;day=s.day;clock=s.clock;hired3=!!s.h3;hired4=!!s.h4;if(typeof s.dw==='number'&&typeof s.da==='number'){disWin=s.dw;disAt=s.da;disDone=!!s.dd}if(s.fb)Object.assign(fiBag,s.fb);fiTot=s.ft||0;if(Array.isArray(s.ow))s.ow.forEach(x=>{if(typeof x==='string'&&/^(shirt|pants|hat|acc):\d+$/.test(x))OWN.add(x)});if(Array.isArray(s.ou)){const ou=s.ou.map(n=>Math.floor(Number(n)));if(ou.length===4&&OCATS.every((c,i)=>isOwned(c,ou[i])))myOutfit=ou}applyOutfit(player,myOutfit);if(typeof s.xi==='number')xi=Math.min(XQ.length,Math.max(0,s.xi|0));if(s.xc)Object.assign(xc,s.xc);dayStart=money;return true}catch(e){return false}}
 function loadGame(){let ok=false;try{ok=!!localStorage.getItem(SAVEK)}catch(e){}if(!ok){toast('Belum ada data tersimpan');return}try{localStorage.setItem(SAVEK+'-load','1')}catch(e){}location.reload()}
 $('sv').onclick=()=>saveGame();$('ld').onclick=loadGame;
-// ===== mode dekor: pasang dan atur barang bebas, semua harga sama =====
-const PRICE=10000,GW=20,GH=14,ck=(i,j)=>i*32+j;
+// ===== mode dekor: pasang dan atur barang bebas, harga tiap barang berbeda =====
+const PRICE=10000,DP={meja:50000,tanam:8000,lampu:12000,natal:25000,sofa:40000,karpet:15000,akuar:60000,piano:120000,rak:35000,air:90000},pr=k=>DP[k]||PRICE,fpr=n=>'Rp'+n.toLocaleString('id-ID'),GW=20,GH=14,ck=(i,j)=>i*32+j;
 const CAT=[
  {k:'meja',e:'🪑',n:'Meja makan',c:[[-1,-1],[0,-1],[-1,0],[0,0],[-1,1],[0,1]],solid:true,table:true,a:[1,1]},
  {k:'tanam',e:'🌿',n:'Tanaman',c:[[0,0]],solid:true,a:[0,0]},
@@ -916,15 +930,15 @@ function floorAt(e){rc.setFromCamera({x:e.clientX/innerWidth*2-1,y:-(e.clientY/i
 const anchor=(def,h)=>[def.a[0]?Math.round(h.x):Math.floor(h.x),def.a[1]?Math.round(h.z):Math.floor(h.z)];
 function ghostHide(){gh.forEach(m=>{m.visible=false})}
 function syncBar(){Array.from(bdEl.children).forEach(b=>{if(b.k)b.className=(b.k===sel?'on':'')})}
-function pickSel(k){if(held){money+=PRICE;held=false}sel=k;syncBar();ghostHide()}
-const bp=document.createElement('div');bp.className='bp';bp.textContent='Semua barang Rp10.000, bisa dijual kembali';bdEl.appendChild(bp);
-CAT.forEach(d=>{const b=document.createElement('button');b.innerHTML=d.e+'<br>'+d.n;b.k=d.k;b.onclick=()=>pickSel(d.k);bdEl.appendChild(b)});
+function pickSel(k){if(held){money+=pr(sel);held=false}sel=k;syncBar();ghostHide()}
+const bp=document.createElement('div');bp.className='bp';bp.textContent='Harga beda tiap barang, bisa dijual kembali';bdEl.appendChild(bp);
+CAT.forEach(d=>{const b=document.createElement('button');b.innerHTML=d.e+'<br>'+d.n+'<br><small style="font-size:11px;opacity:.85">'+fpr(pr(d.k))+'</small>';b.k=d.k;b.onclick=()=>pickSel(d.k);bdEl.appendChild(b)});
 {const bj=document.createElement('button');bj.innerHTML='🗑️<br>Jual';bj.k='jual';bj.onclick=()=>pickSel('jual');bdEl.appendChild(bj);
  const bs=document.createElement('button');bs.innerHTML='✔️<br>Selesai';bs.onclick=()=>setBuild(false);bdEl.appendChild(bs)}
 function setBuild(on){
   if(isGuest&&on){toast('Dekor hanya bisa oleh pemilik warung');return}
   if(on){if(!started||sleeping||over||build)return;if(plFloor!==0){toast('Dekor hanya di lantai 1');return}if(fpp)setView();build=true;th=0;ph=.5;rad=innerWidth<innerHeight?32:24;document.body.classList.add('building');gridL.visible=true;toast('Mode Dekor: pilih barang lalu ketuk lantai. Ketuk barang untuk memindahkannya.')}
-  else{if(!build)return;if(held){money+=PRICE;held=false}build=false;sel=null;unstick();document.body.classList.remove('building');gridL.visible=false;ghostHide();rad=15;ph=.85;syncBar()}
+  else{if(!build)return;if(held){money+=pr(sel);held=false}build=false;sel=null;unstick();document.body.classList.remove('building');gridL.visible=false;ghostHide();rad=15;ph=.85;syncBar()}
 }
 function buildHover(e){
   const def=CAT.find(d=>d.k===sel);if(!def||!build){ghostHide();return}
@@ -935,12 +949,12 @@ function buildHover(e){
 function buildTap(e){
   const h=floorAt(e);if(!h)return;
   const hit=itemAt(Math.floor(h.x)+10,Math.floor(h.z)+6);
-  if(sel==='jual'){if(hit){if(hit.tbl&&hit.tbl.state!=='empty'){toast('Meja sedang dipakai pelanggan');return}liftItem(hit);money+=PRICE;sfx('buy');toast('Dijual, +Rp10.000')}return}
-  if(hit){if(hit.tbl&&hit.tbl.state!=='empty'){toast('Meja sedang dipakai pelanggan');return}if(held)money+=PRICE;liftItem(hit);sel=hit.k;held=true;syncBar();toast('Diangkat. Ketuk lantai untuk memasangnya lagi');return}
+  if(sel==='jual'){if(hit){if(hit.tbl&&hit.tbl.state!=='empty'){toast('Meja sedang dipakai pelanggan');return}liftItem(hit);money+=pr(hit.k);sfx('buy');toast('Dijual, +'+fpr(pr(hit.k)))}return}
+  if(hit){if(hit.tbl&&hit.tbl.state!=='empty'){toast('Meja sedang dipakai pelanggan');return}if(held)money+=pr(sel);liftItem(hit);sel=hit.k;held=true;syncBar();toast('Diangkat. Ketuk lantai untuk memasangnya lagi');return}
   if(!sel){toast('Pilih barang di bawah dulu');return}
   const def=CAT.find(d=>d.k===sel),a=anchor(def,h);
   if(!canPlace(def,a[0],a[1])){toast('Tidak bisa di sini: jalan harus tetap terbuka');return}
-  if(!held){if(money<PRICE){toast('Uang kurang (Rp10.000)');return}money-=PRICE}
+  if(!held){if(money<pr(sel)){toast('Uang kurang ('+fpr(pr(sel))+')');return}money-=pr(sel)}
   held=false;placeRaw(sel,a[0],a[1]);unstick();sfx('buy');buildHover(e);
 }
 let tapS=null;
@@ -2375,7 +2389,7 @@ const hx6=n=>'#'+('000000'+n.toString(16)).slice(-6);
 const myBase=()=>isGuest?(AVC[myId]||0x1971c2):undefined;
 const inShop=()=>plFloor===0&&player.position.x>49&&player.position.x<59&&player.position.z>26.2&&player.position.z<34;
 const inHome=()=>plFloor===0&&player.position.x>-64.5&&player.position.x<-55.5&&player.position.z>2&&player.position.z<8;
-const nearWardrobe=()=>plFloor===0&&Math.hypot(player.position.x+56.4,player.position.z-4.8)<2.6;
+const nearWardrobe=()=>plFloor===0&&inHome()&&Math.hypot(player.position.x+56.4,player.position.z-4.8)<3.4;
 
 // aksesori (kacamata, syal, jubah) disisipkan ke avatar dan disembunyikan secara bawaan
 function mkAcc(g){
