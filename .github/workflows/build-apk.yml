@@ -32,6 +32,10 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
+      - name: Izin notifikasi Android 13+
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          grep -q POST_NOTIFICATIONS "$MANIFEST" || sed -i 's|<application|<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application|' "$MANIFEST"
       - name: Landscape + layar penuh imersif
         run: |
           MANIFEST=android/app/src/main/AndroidManifest.xml
