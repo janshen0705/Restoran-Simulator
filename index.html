@@ -107,7 +107,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 #ebtn{position:fixed;right:calc(82px + env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:#2f9e44;color:#fff;font:inherit;font-weight:800;font-size:18px;padding:0;box-shadow:0 2px 0 rgba(0,0,0,.3);display:none;touch-action:none}
 @media (pointer:coarse){#ebtn{display:block}}
-@media (max-width:760px),(pointer:coarse){#hud{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;gap:4px;padding:4px calc(5px + env(safe-area-inset-right,0px)) 4px calc(5px + env(safe-area-inset-left,0px))}#hud>.box,#hud>button{flex:0 0 auto;white-space:nowrap;font-size:11px;padding:4px 8px;border-radius:10px}#help{display:none}.lbl{font-size:13px;padding:6px 10px}}
+#info{display:contents}
+@media (max-width:760px),(pointer:coarse){#hud{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;gap:4px;padding:4px calc(5px + env(safe-area-inset-right,0px)) 4px calc(5px + env(safe-area-inset-left,0px))}#hud>.box,#hud>button{flex:0 0 auto;white-space:nowrap;font-size:11px;padding:4px 8px;border-radius:10px}#help{display:none}.lbl{font-size:13px;padding:6px 10px}#hud>#money{position:sticky;left:0;z-index:2}#info{display:flex;flex-direction:column;align-items:flex-start;gap:3px;position:fixed;left:calc(5px + env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 38px);max-width:min(72vw,470px);pointer-events:none;z-index:2}#info>.box{font-size:11px;line-height:1.25;padding:3px 8px;border-radius:10px;max-width:100%;white-space:normal;pointer-events:none}}
 #tb{position:fixed;right:14px;top:calc(58px + env(safe-area-inset-top,0px));display:none;flex-direction:column;gap:8px}
 #tb button{width:52px;height:52px;border-radius:14px;border:2px solid rgba(255,255,255,.6);background:var(--panel);color:var(--ink);font-size:22px;font-weight:700;touch-action:none;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 @media (pointer:coarse){#tb{display:flex}}
@@ -268,19 +269,21 @@ body.building #joy,body.building #jmp,body.building #tbr,body.building #ebtn,bod
   <div class="box" id="buf" style="display:none"></div>
   <div class="box" id="stk"></div>
   <div class="box" id="clk"></div>
-  <div class="box" id="sea"></div>
   <button id="home" style="display:none">🏠 Pulang</button>
   <button id="fs">⛶</button>
   <button id="bm">🛠️ Dekor</button>
   <button id="hm">🏠 Utama</button>
   <button id="u3"></button>
+  <div id="info">
+  <div class="box" id="sea"></div>
   <div class="box" id="qst"></div>
   <div class="box" id="xq" style="display:none;background:#2f9e44;color:#fff"></div>
   <div class="box" id="sqst" style="display:none;background:#1c7ed6;color:#fff"></div>
   <div class="box" id="rit" style="display:none;background:#e03131;color:#fff"></div>
   <div class="box" id="dis" style="display:none;background:#e8590c;color:#fff"></div>
   <div class="box" id="mpst" style="display:none"></div>
-  <button id="bag">🎒 Tas</button>
+  </div>
+  <button id="bag" style="display:none">🎒 Tas</button>
   <button id="mn">📋 Menu</button>
 </div>
 <div id="help"><span>WASD jalan, Spasi loncat, E ambil pesanan/interaksi, V FPP/TPP, M menu makanan. Zoom kamera: roda mouse (PC) atau cubit 2 jari (HP). Di FPP klik layar untuk mengunci kursor.</span></div>
@@ -2602,6 +2605,7 @@ function fishAction(){
 function stallUse(){openFish()}
 function fishTick(dt){
   const P=player.position,can=started&&!over&&!sleeping&&!build&&!menuOpen;
+  {const bg=$('bag'),sh=(started&&(nearWater()||fiSt!=='idle'||fishUI))?'inline-block':'none';if(bg._d!==sh){bg._d=sh;bg.style.display=sh}}
   if(fiSt!=='idle'&&(!can||!nearWater()))fiStop();
   if(fiSt!=='idle'){
     fiT+=dt;
